@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vianevi Ateliê · Bolsas de crochê feitas à mão</title>
+  <meta name="theme-color" content="#F1EAE2">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="wrap">
+      <!-- Logo provisório em texto. Quando a Vivi mandar o arquivo, troque assets/logo.svg
+           e use: <img src="assets/logo.svg" alt="Vianevi Ateliê" width="160" height="44"> -->
+      <a class="marca" href="#inicio" aria-label="Vianevi Ateliê, início">
+        <span class="marca-nome">Vianevi Ateliê</span>
+        <span class="marca-lema" aria-hidden="true">Crochê · Arte · Estilo</span>
+      </a>
+      <button class="botao-sacola" type="button" data-abrir-sacola aria-label="Abrir sacola, 0 itens">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/>
+          <path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>
+        </svg>
+        <span class="contador" data-contador hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+  </main>
+
+  <script src="js/produtos.js"></script>
+</body>
+</html>
