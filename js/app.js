@@ -202,6 +202,11 @@
     if (b && window.Sacola) window.Sacola.colocar(b.dataset.colocar, b);
   });
 
+  /* ---------- Links gerais do WhatsApp (rodapé e botão flutuante) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-whatsapp]"), function (a) {
+    a.href = linkWhatsApp("Oi, Vivi! Vim pelo site.");
+  });
+
   /* ---------- Topo ---------- */
   var topo = document.querySelector(".topo");
   function marcarTopo() { topo.classList.toggle("rolou", window.scrollY > 8); }

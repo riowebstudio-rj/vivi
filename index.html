@@ -4,8 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vianevi Ateliê · Bolsas de crochê feitas à mão</title>
+  <meta name="description" content="Bolsas de crochê feitas à mão pela Vivi, peça por peça. Veja os modelos, monte sua sacola e faça o pedido pelo WhatsApp.">
   <meta name="theme-color" content="#F1EAE2">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Prévia do link no WhatsApp e no Instagram.
+       og:url e og:image precisam de endereço completo: TODO trocar o domínio se o site mudar de endereço. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Vianevi Ateliê">
+  <meta property="og:title" content="Vianevi Ateliê · Bolsas de crochê feitas à mão">
+  <meta property="og:description" content="Bolsas de crochê feitas à mão pela Vivi, peça por peça. Monte sua sacola e faça o pedido pelo WhatsApp.">
+  <meta property="og:url" content="https://riowebstudio.com.br/vivi/">
+  <meta property="og:image" content="https://riowebstudio.com.br/vivi/assets/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Três bolsas de crochê da Vianevi Ateliê: uma multicolorida, uma de franjas douradas e uma mostarda com borla">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +80,67 @@
         </noscript>
       </div>
     </section>
+
+    <section class="sobre" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="wrap sobre-grade">
+        <figure class="sobre-foto">
+          <img src="assets/produtos/canelada-creme-2.webp" width="960" height="1200" loading="lazy" decoding="async"
+               alt="Bolsa Canelada Creme, bolsa canelada em crochê creme com alça de mão, sobre um tecido claro">
+        </figure>
+        <div class="sobre-texto">
+          <h2 id="titulo-sobre">Sobre o ateliê</h2>
+          <!-- TODO: texto da Vivi. Este é provisório: troque pela história dela, com as palavras dela. -->
+          <p>A Vianevi Ateliê é o ateliê de crochê da Viviane, a Vivi. Cada bolsa é feita à mão por ela, ponto por ponto.</p>
+          <p>As cores e os acabamentos, como borlas, franjas, contas e alças de madeira, são escolhidos peça por peça.</p>
+          <a class="link" href="https://instagram.com/vianeviatelie_" target="_blank" rel="noopener">Ver o ateliê no Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="comprar" id="como-comprar" aria-labelledby="titulo-comprar">
+      <div class="wrap">
+        <div class="secao-topo">
+          <h2 id="titulo-comprar">Como comprar</h2>
+          <p>Sem cadastro e sem pagamento pelo site.</p>
+        </div>
+        <ol class="passos" role="list">
+          <li>
+            <span class="passo-numero" aria-hidden="true">1</span>
+            <h3>Escolha as bolsas</h3>
+            <p>Coloque na sacola as que quiser. Se a bolsa ainda não tem valor no site, pergunte direto pelo WhatsApp.</p>
+          </li>
+          <li>
+            <span class="passo-numero" aria-hidden="true">2</span>
+            <h3>Mande o pedido pelo WhatsApp</h3>
+            <p>A mensagem já sai pronta, com as bolsas escolhidas e o total.</p>
+          </li>
+          <li>
+            <span class="passo-numero" aria-hidden="true">3</span>
+            <h3>Combine pagamento e entrega</h3>
+            <p>A Vivi responde e acerta com você a forma de pagamento e o envio.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape-grade">
+      <div class="rodape-marca">
+        <p class="rodape-nome">Vianevi Ateliê</p>
+        <p class="rodape-lema">Crochê · Arte · Estilo</p>
+      </div>
+      <ul class="rodape-links" role="list">
+        <li><a href="https://instagram.com/vianeviatelie_" target="_blank" rel="noopener">Instagram @vianeviatelie_</a></li>
+        <li><a href="https://wa.me/" data-whatsapp target="_blank" rel="noopener">WhatsApp da Vivi</a></li>
+      </ul>
+      <p class="rodape-credito">Site feito por <a href="https://riowebstudio.com.br" target="_blank" rel="noopener">Rio Web Studio</a></p>
+    </div>
+  </footer>
+
+  <a class="whats-flutuante" href="https://wa.me/" data-whatsapp target="_blank" rel="noopener" aria-label="Conversar com a Vivi no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7A11.8 11.8 0 0 0 12 23.8 11.8 11.8 0 0 0 20.4 3.6Z"/></svg>
+  </a>
 
   <!-- Detalhe da bolsa -->
   <dialog class="detalhe" data-detalhe aria-labelledby="detalhe-nome">

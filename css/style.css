@@ -620,3 +620,136 @@ dialog::backdrop {
   from { transform: translateX(32px); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
+
+/* ---------- Link de texto ---------- */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--dourado);
+  transition: text-decoration-color 0.2s, text-underline-offset 0.2s;
+}
+.link:hover { text-decoration-color: currentColor; text-underline-offset: 7px; }
+
+/* ---------- Sobre ---------- */
+.sobre { padding: 0 0 88px; }
+.sobre-grade {
+  display: grid;
+  gap: 28px;
+  padding-top: 40px;
+  border-top: var(--linha);
+}
+.sobre-foto {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--dourado) 18%, var(--areia));
+}
+.sobre-foto img { width: 100%; height: 100%; object-fit: cover; }
+.sobre-texto h2 { font-size: clamp(1.9rem, 6vw, 3rem); margin-bottom: 18px; }
+.sobre-texto p { font-size: 1.05rem; max-width: 42ch; }
+.sobre-texto p + p { margin-top: 14px; }
+.sobre-texto .link { margin-top: 18px; }
+
+@media (min-width: 900px) {
+  .sobre-grade {
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: clamp(40px, 7vw, 112px);
+    padding-top: 56px;
+  }
+  .sobre-foto { max-height: 680px; aspect-ratio: 4 / 5; }
+  .sobre-texto p { font-size: 1.125rem; }
+}
+
+/* ---------- Como comprar ---------- */
+.comprar { padding-bottom: 104px; }
+.passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.passos li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 16px;
+  align-items: baseline;
+}
+.passo-numero {
+  grid-row: span 2;
+  font-family: var(--fonte-titulo);
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--dourado);
+}
+.passos h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.passos p { max-width: 36ch; }
+
+@media (min-width: 800px) {
+  .passos { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .passos li { grid-template-columns: 1fr; row-gap: 0; }
+  .passo-numero { grid-row: auto; font-size: 3.5rem; margin-bottom: 16px; }
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  background: var(--terracota);
+  color: var(--areia);
+  padding: 56px 0 calc(96px + env(safe-area-inset-bottom));
+}
+.rodape-grade {
+  display: grid;
+  gap: 28px;
+}
+.rodape-nome { font-family: var(--fonte-titulo); font-size: 2rem; line-height: 1.1; }
+.rodape-lema { font-size: 0.75rem; letter-spacing: 0.08em; margin-top: 6px; }
+.rodape-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, var(--areia) 45%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+.rodape a:hover { text-decoration-color: var(--areia); }
+.rodape :focus-visible { outline-color: var(--areia); }
+.rodape-credito { font-size: 0.875rem; }
+
+@media (min-width: 800px) {
+  .rodape { padding: 72px 0 64px; }
+  .rodape-grade { grid-template-columns: 1.4fr 1fr 1fr; align-items: end; }
+  .rodape-credito { justify-self: end; }
+}
+
+/* ---------- Botão flutuante do WhatsApp ---------- */
+.whats-flutuante {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--verde-whatsapp);
+  color: var(--areia);
+  box-shadow: var(--sombra);
+  transition: transform 0.15s var(--ease);
+}
+.whats-flutuante:hover { transform: translateY(-2px); }
+.whats-flutuante:active { transform: scale(0.95); }
+.whats-flutuante svg { width: 28px; height: 28px; }
+@media (min-width: 900px) {
+  .whats-flutuante { right: 28px; bottom: 28px; }
+}
