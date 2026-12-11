@@ -47,6 +47,7 @@
   }
   // Abre um painel e cria uma entrada no histórico, para o "voltar" fechar.
   function abrirPainel(chave, valor, hash) {
+    if (estado()[chave] === valor && paineis[chave] && paineis[chave].open) return; // já aberto
     var novo = Object.assign({}, estado());
     novo[chave] = valor;
     history.pushState(novo, "", hash || location.pathname + location.search);
