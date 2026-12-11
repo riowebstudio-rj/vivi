@@ -22,7 +22,7 @@ const produtos = [
     preco: null, // TODO: preço
     descricao: "",
     visual: "bolsa pequena em crochê azul-claro em formato de concha, com estrelas-do-mar douradas e pérolas",
-    fotos: ["concha-1.webp", "concha-2.webp", "concha-3.webp", "concha-4.webp", "concha-5.webp", "concha-6.webp", "concha-7.webp", "concha-8.webp"],
+    fotos: ["concha-1.webp", "concha-2.webp", "concha-3.webp", "concha-4.webp", "concha-5.webp"],
     disponivel: true,
     linkPagamento: ""
   },
