@@ -12,7 +12,7 @@
   Os nomes são provisórios, para a Vivi aprovar.
 */
 
-const WHATSAPP = "55DDDNUMERO"; // TODO: número da Vivi, só dígitos, com 55 e DDD (ex.: 5521999998888)
+const WHATSAPP = "5521968348098"; // número da Vivi, só dígitos, com 55 e DDD
 const INSTAGRAM = "https://instagram.com/vianeviatelie_";
 
 const produtos = [
