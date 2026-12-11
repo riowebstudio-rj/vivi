@@ -34,8 +34,65 @@
   </header>
 
   <main id="conteudo">
+    <section class="abertura" id="inicio" aria-labelledby="titulo-abertura">
+      <div class="wrap abertura-grade">
+        <div class="abertura-texto">
+          <h1 id="titulo-abertura">Bolsas de crochê feitas à mão, peça por peça.</h1>
+          <p class="abertura-linha">São <span data-total>18</span> modelos feitos pela Vivi. Escolha os seus e combine o pedido direto com ela pelo WhatsApp.</p>
+          <a class="botao" href="#bolsas">Ver as bolsas</a>
+        </div>
+        <figure class="abertura-foto">
+          <img src="assets/produtos/multicolor-1.webp"
+               srcset="assets/produtos/multicolor-1-480.webp 480w, assets/produtos/multicolor-1.webp 960w"
+               sizes="(min-width: 900px) 46vw, 100vw"
+               width="960" height="1200" fetchpriority="high"
+               alt="Bolsa Hobo Multicolor, bolsa em crochê com fio multicolorido, sobre uma mesa de madeira">
+        </figure>
+      </div>
+    </section>
+
+    <section class="bolsas" id="bolsas" aria-labelledby="titulo-bolsas">
+      <div class="wrap">
+        <div class="secao-topo">
+          <h2 id="titulo-bolsas">As bolsas</h2>
+          <p>Toque numa bolsa para ver todas as fotos.</p>
+        </div>
+        <ul class="grade" data-grade role="list"></ul>
+        <noscript>
+          <p class="sem-js">Para ver as bolsas, ative o JavaScript ou visite o <a href="https://instagram.com/vianeviatelie_">Instagram do ateliê</a>.</p>
+        </noscript>
+      </div>
+    </section>
   </main>
 
+  <!-- Detalhe da bolsa -->
+  <dialog class="detalhe" data-detalhe aria-labelledby="detalhe-nome">
+    <div class="detalhe-corpo">
+      <div class="galeria">
+        <div class="galeria-trilho" data-trilho tabindex="0" aria-label="Fotos da bolsa. Deslize para ver as outras."></div>
+        <button class="galeria-seta galeria-seta--ant" type="button" data-seta="-1" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button class="galeria-seta galeria-seta--prox" type="button" data-seta="1" aria-label="Próxima foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="detalhe-info">
+        <h2 id="detalhe-nome" data-detalhe-nome></h2>
+        <p class="detalhe-preco" data-detalhe-preco></p>
+        <p class="etiqueta" data-detalhe-encomenda hidden>Sob encomenda</p>
+        <p class="detalhe-descricao" data-detalhe-descricao hidden></p>
+        <div class="miniaturas" data-miniaturas aria-label="Escolher foto"></div>
+        <div class="detalhe-acao" data-detalhe-acao></div>
+        <p class="detalhe-nota">Pagamento e entrega você combina com a Vivi pelo WhatsApp.</p>
+      </div>
+    </div>
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </dialog>
+
   <script src="js/produtos.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
