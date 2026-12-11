@@ -40,6 +40,11 @@
         <span class="marca-nome">Vianevi Ateliê</span>
         <span class="marca-lema" aria-hidden="true">Crochê · Arte · Estilo</span>
       </a>
+      <nav class="menu" aria-label="Seções">
+        <a href="#bolsas">Bolsas</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#como-comprar">Como comprar</a>
+      </nav>
       <button class="botao-sacola" type="button" data-abrir-sacola aria-label="Abrir sacola, 0 itens">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/>
@@ -72,7 +77,7 @@
       <div class="wrap">
         <div class="secao-topo">
           <h2 id="titulo-bolsas">As bolsas</h2>
-          <p>Toque numa bolsa para ver todas as fotos.</p>
+          <p>Toque numa bolsa para ver as fotos. Valores e pedidos direto com a Vivi pelo WhatsApp, sem cadastro.</p>
         </div>
         <ul class="grade" data-grade role="list"></ul>
         <noscript>
@@ -147,6 +152,7 @@
     <div class="detalhe-corpo">
       <div class="galeria">
         <div class="galeria-trilho" data-trilho tabindex="0" aria-label="Fotos da bolsa. Deslize para ver as outras."></div>
+        <p class="galeria-posicao" data-posicao aria-hidden="true"></p>
         <button class="galeria-seta galeria-seta--ant" type="button" data-seta="-1" aria-label="Foto anterior">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
         </button>
@@ -159,9 +165,9 @@
         <p class="detalhe-preco" data-detalhe-preco></p>
         <p class="etiqueta" data-detalhe-encomenda hidden>Sob encomenda</p>
         <p class="detalhe-descricao" data-detalhe-descricao hidden></p>
-        <div class="miniaturas" data-miniaturas aria-label="Escolher foto"></div>
         <div class="detalhe-acao" data-detalhe-acao></div>
         <p class="detalhe-nota">Pagamento e entrega você combina com a Vivi pelo WhatsApp.</p>
+        <div class="miniaturas" data-miniaturas aria-label="Escolher foto"></div>
       </div>
     </div>
     <button class="fechar" type="button" data-fechar aria-label="Fechar">

@@ -123,6 +123,7 @@
   var miniaturas = detalhe.querySelector("[data-miniaturas]");
   var setas = detalhe.querySelectorAll("[data-seta]");
   var acao = detalhe.querySelector("[data-detalhe-acao]");
+  var posicao = detalhe.querySelector("[data-posicao]");
 
   function mostrarDetalhe(id) {
     var p = acharProduto(id);
@@ -149,12 +150,7 @@
         (i === 0 ? ' aria-current="true"' : "") + '><img src="' + capaPequenaOuFoto(f) + '" alt="" loading="lazy" width="56" height="70"></button>';
     }).join("");
 
-    if (temPreco(p)) {
-      acao.innerHTML = '<button class="botao botao--largo" type="button" data-colocar="' + esc(p.id) + '">' + icones.sacola + "Colocar na sacola</button>";
-    } else {
-      var msg = "Oi, Vivi! Vim pelo site e queria saber o valor da " + p.nome + ".";
-      acao.innerHTML = '<a class="botao botao--largo" href="' + esc(linkWhatsApp(msg)) + '" target="_blank" rel="noopener">' + icones.whatsapp + "Perguntar no WhatsApp</a>";
-    }
+    desenharAcao(p);
 
     if (!detalhe.open) detalhe.showModal();
     detalhe.scrollTop = 0;
@@ -162,6 +158,21 @@
     marcarFoto(0);
     atualizarTrava();
   }
+  // Botão principal do detalhe: perguntar, colocar na sacola ou "já está na sacola"
+  function desenharAcao(p) {
+    if (!temPreco(p)) {
+      var msg = "Oi, Vivi! Vim pelo site e queria saber o valor da " + p.nome + ".";
+      acao.innerHTML = '<a class="botao botao--largo" href="' + esc(linkWhatsApp(msg)) + '" target="_blank" rel="noopener">' + icones.whatsapp + "Perguntar no WhatsApp</a>";
+    } else if (window.Sacola && window.Sacola.tem(p.id)) {
+      acao.innerHTML = '<button class="botao botao--claro botao--largo" type="button" data-ver-sacola>' + icones.sacola + "Na sacola · Ver a sacola</button>";
+    } else {
+      acao.innerHTML = '<button class="botao botao--largo" type="button" data-colocar="' + esc(p.id) + '">' + icones.sacola + "Colocar na sacola</button>";
+    }
+  }
+  document.addEventListener("sacola:mudou", function () {
+    if (detalhe.open && atual) desenharAcao(acharProduto(atual));
+  });
+
   function capaPequenaOuFoto(f) { return /-1\.webp$/.test(f) ? capaPequena(f) : foto(f); }
 
   function indiceAtual() {
@@ -178,6 +189,7 @@
     Array.prototype.forEach.call(miniaturas.children, function (b, n) {
       if (n === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
+    posicao.textContent = total > 1 ? (i + 1) + "/" + total : "";
     setas[0].disabled = i <= 0;
     setas[1].disabled = i >= total - 1;
   }
@@ -199,7 +211,8 @@
   });
   acao.addEventListener("click", function (e) {
     var b = e.target.closest("[data-colocar]");
-    if (b && window.Sacola) window.Sacola.colocar(b.dataset.colocar, b);
+    if (b && window.Sacola) window.Sacola.colocar(b.dataset.colocar);
+    if (e.target.closest("[data-ver-sacola]")) trocarPorSacola();
   });
 
   /* ---------- Links gerais do WhatsApp (rodapé e botão flutuante) ---------- */
@@ -222,7 +235,15 @@
     history.replaceState(null, "", location.pathname + location.search); // recarregou com painel aberto
   }
 
+  // Fecha o detalhe e abre a sacola no lugar dele (um painel por vez)
+  function trocarPorSacola() {
+    var novo = { sacola: true };
+    history.replaceState(novo, "", location.pathname + location.search);
+    aplicar(novo);
+  }
+
   window.Vianevi = {
+    trocarPorSacola: trocarPorSacola,
     formatarPreco: formatarPreco,
     temPreco: temPreco,
     acharProduto: acharProduto,

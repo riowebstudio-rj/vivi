@@ -44,7 +44,7 @@
       var valor = V.temPreco(p) ? V.formatarPreco(p.preco * i.qtd) : "valor a consultar";
       linhas.push("• " + i.qtd + "x " + p.nome + " — " + valor);
     });
-    linhas.push("Total: " + V.formatarPreco(total()) + (algumSemPreco() ? " (sem as bolsas a consultar)" : ""));
+    if (total() > 0) linhas.push("Total: " + V.formatarPreco(total()) + (algumSemPreco() ? " (sem as bolsas a consultar)" : ""));
     linhas.push("Meu nome:");
     linhas.push("Meu bairro/CEP:");
     return linhas.join("\n");
@@ -85,7 +85,8 @@
           "</div>" +
         "</div></li>";
     }).join("");
-    totalEl.textContent = V.formatarPreco(total()) + (algumSemPreco() ? " + a consultar" : "");
+    totalEl.textContent = total() === 0 && algumSemPreco() ? "A consultar"
+      : V.formatarPreco(total()) + (algumSemPreco() ? " + a consultar" : "");
     finalizar.href = V.linkWhatsApp(mensagem());
     finalizar.innerHTML = V.icones.whatsapp + "Finalizar pelo WhatsApp";
   }
@@ -98,7 +99,9 @@
     gravar(itens);
     atualizarContador(delta > 0);
     desenhar();
+    avisar();
   }
+  function avisar() { document.dispatchEvent(new CustomEvent("sacola:mudou")); }
 
   lista.addEventListener("click", function (e) {
     var li = e.target.closest("[data-item]");
@@ -111,6 +114,7 @@
       gravar(itens);
       atualizarContador(false);
       desenhar();
+      avisar();
       painel.querySelector("h2").focus({ preventScroll: true });
     }
     // mantém o foco no mesmo controle depois de redesenhar
@@ -143,10 +147,11 @@
 
   window.Sacola = {
     desenhar: desenhar,
+    tem: function (id) { return itens.some(function (i) { return i.id === id; }); },
     // chamado pelo botão "Colocar na sacola" do detalhe
     colocar: function (id) {
-      mudar(id, 1);
-      V.abrirPainel("sacola", true);
+      if (!this.tem(id)) mudar(id, 1);
+      V.trocarPorSacola();
     }
   };
 })();

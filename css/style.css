@@ -105,10 +105,9 @@ p { margin: 0; text-wrap: pretty; }
   background: color-mix(in srgb, var(--areia) 92%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
 }
-.topo.rolou { border-bottom: var(--linha); }
+.topo.rolou { background: color-mix(in srgb, var(--areia) 97%, transparent); }
 .topo .wrap {
   display: flex;
   align-items: center;
@@ -132,10 +131,33 @@ p { margin: 0; text-wrap: pretty; }
   letter-spacing: 0.01em;
 }
 .marca-lema {
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  margin-top: 5px;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+.menu { display: none; }
+@media (min-width: 900px) {
+  .menu {
+    display: flex;
+    gap: 32px;
+    margin-left: auto;
+    margin-right: 16px;
+  }
+  .menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.2s;
+  }
+  .menu a:hover { text-decoration-color: var(--dourado); }
 }
 
 .botao-sacola {
@@ -152,7 +174,7 @@ p { margin: 0; text-wrap: pretty; }
   transition: background-color 0.2s, transform 0.12s var(--ease);
 }
 .botao-sacola:hover { background: color-mix(in srgb, var(--terracota) 7%, transparent); }
-.botao-sacola:active { transform: scale(0.94); }
+.botao-sacola:active { transform: scale(0.96); }
 .botao-sacola svg { width: 24px; height: 24px; }
 .contador {
   position: absolute;
@@ -179,7 +201,7 @@ p { margin: 0; text-wrap: pretty; }
   justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 14px 28px;
+  padding: 16px 28px;
   border: 1px solid var(--terracota);
   border-radius: 999px;
   background: var(--terracota);
@@ -194,7 +216,7 @@ p { margin: 0; text-wrap: pretty; }
   -webkit-tap-highlight-color: transparent;
 }
 .botao:hover { background: color-mix(in srgb, var(--terracota) 88%, var(--areia)); }
-.botao:active { transform: scale(0.97); }
+.botao:active { transform: scale(0.96); }
 .botao svg { width: 20px; height: 20px; flex: none; }
 .botao--claro {
   background: transparent;
@@ -214,7 +236,7 @@ p { margin: 0; text-wrap: pretty; }
   max-width: 13ch;
 }
 .abertura-linha {
-  margin: 18px 0 28px;
+  margin: 20px 0 32px;
   font-size: 1.05rem;
   max-width: 34ch;
 }
@@ -274,7 +296,7 @@ p { margin: 0; text-wrap: pretty; }
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 14px;
+  gap: 32px 16px;
 }
 @media (min-width: 700px) { .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
 @media (min-width: 1100px) { .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -399,19 +421,33 @@ dialog::backdrop {
   cursor: pointer;
   transition: opacity 0.2s, transform 0.12s var(--ease);
 }
-.galeria-seta:active { transform: scale(0.94); }
+.galeria-seta:active { transform: scale(0.96); }
 .galeria-seta:disabled { opacity: 0; pointer-events: none; }
 .galeria-seta svg { width: 22px; height: 22px; }
-.galeria-seta--ant { left: 14px; }
-.galeria-seta--prox { right: 14px; }
+.galeria-seta--ant { left: 16px; }
+.galeria-seta--prox { right: 16px; }
 .galeria.uma-foto .galeria-seta { display: none !important; }
+.galeria-posicao {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--areia) 92%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.galeria-posicao:empty { display: none; }
 
 .detalhe-info {
   padding: 24px var(--margem) calc(40px + env(safe-area-inset-bottom));
 }
 .detalhe-info h2 { font-size: clamp(1.7rem, 6.4vw, 2.4rem); }
 .detalhe-preco {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 1.15rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -424,7 +460,7 @@ dialog::backdrop {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 .miniaturas:empty { display: none; }
 .miniatura {
@@ -443,8 +479,8 @@ dialog::backdrop {
 .miniatura:hover { opacity: 0.9; }
 .miniatura[aria-current="true"] { opacity: 1; border-color: var(--terracota); }
 
-.detalhe-acao { margin-top: 28px; }
-.detalhe-nota { margin-top: 14px; font-size: 0.875rem; }
+.detalhe-acao { margin-top: 24px; }
+.detalhe-nota { margin-top: 12px; font-size: 0.875rem; }
 
 .fechar {
   position: fixed;
@@ -462,13 +498,13 @@ dialog::backdrop {
   cursor: pointer;
   transition: transform 0.12s var(--ease);
 }
-.fechar:active { transform: scale(0.94); }
+.fechar:active { transform: scale(0.96); }
 .fechar svg { width: 22px; height: 22px; }
 
 @media (min-width: 900px) {
   .detalhe {
     width: min(1080px, calc(100% - 64px));
-    height: auto;
+    height: fit-content;
     max-height: calc(100svh - 64px);
     margin: auto;
     border-radius: var(--raio);
@@ -482,13 +518,14 @@ dialog::backdrop {
   }
   .galeria-trilho img { height: min(calc(100svh - 64px), 720px); aspect-ratio: auto; }
   .galeria-seta { display: grid; }
+  .galeria-posicao { display: none; }
   .detalhe-info {
     padding: 56px 48px 40px;
     overflow-y: auto;
     align-self: start;
     max-height: calc(100svh - 64px);
   }
-  .fechar { position: absolute; top: 14px; right: 14px; box-shadow: none; }
+  .fechar { position: absolute; top: 16px; right: 16px; box-shadow: none; }
 }
 
 /* ---------- Sacola ---------- */
@@ -542,7 +579,7 @@ dialog::backdrop {
 .item {
   display: grid;
   grid-template-columns: 64px 1fr;
-  gap: 14px;
+  gap: 16px;
   padding: 16px 0;
   border-bottom: var(--linha);
 }
@@ -570,7 +607,7 @@ dialog::backdrop {
 }
 .qtd button {
   width: 44px;
-  height: 40px;
+  height: 44px;
   border: 0;
   background: none;
   border-radius: 999px;
@@ -579,7 +616,7 @@ dialog::backdrop {
   transition: background-color 0.2s, transform 0.12s var(--ease);
 }
 .qtd button:hover { background: color-mix(in srgb, var(--terracota) 7%, transparent); }
-.qtd button:active { transform: scale(0.9); }
+.qtd button:active { transform: scale(0.96); }
 .qtd span { min-width: 2ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .remover {
   min-height: 44px;
@@ -604,7 +641,7 @@ dialog::backdrop {
   font-size: 1.05rem;
 }
 .sacola-total strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
-.sacola-nota { font-size: 0.8125rem; margin: 6px 0 16px; }
+.sacola-nota { font-size: 0.8125rem; margin: 8px 0 16px; }
 
 @media (min-width: 700px) {
   .sacola {
@@ -651,10 +688,10 @@ dialog::backdrop {
   background: color-mix(in srgb, var(--dourado) 18%, var(--areia));
 }
 .sobre-foto img { width: 100%; height: 100%; object-fit: cover; }
-.sobre-texto h2 { font-size: clamp(1.9rem, 6vw, 3rem); margin-bottom: 18px; }
+.sobre-texto h2 { font-size: clamp(1.9rem, 6vw, 3rem); margin-bottom: 20px; }
 .sobre-texto p { font-size: 1.05rem; max-width: 42ch; }
-.sobre-texto p + p { margin-top: 14px; }
-.sobre-texto .link { margin-top: 18px; }
+.sobre-texto p + p { margin-top: 16px; }
+.sobre-texto .link { margin-top: 20px; }
 
 @media (min-width: 900px) {
   .sobre-grade {
@@ -689,7 +726,7 @@ dialog::backdrop {
   line-height: 1;
   color: var(--dourado);
 }
-.passos h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.passos h3 { font-size: 1.3rem; margin-bottom: 8px; }
 .passos p { max-width: 36ch; }
 
 @media (min-width: 800px) {
@@ -709,7 +746,7 @@ dialog::backdrop {
   gap: 28px;
 }
 .rodape-nome { font-family: var(--fonte-titulo); font-size: 2rem; line-height: 1.1; }
-.rodape-lema { font-size: 0.75rem; letter-spacing: 0.08em; margin-top: 6px; }
+.rodape-lema { font-size: 0.75rem; letter-spacing: 0.04em; margin-top: 8px; }
 .rodape-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .rodape a {
   display: inline-flex;
@@ -748,7 +785,7 @@ dialog::backdrop {
   transition: transform 0.15s var(--ease);
 }
 .whats-flutuante:hover { transform: translateY(-2px); }
-.whats-flutuante:active { transform: scale(0.95); }
+.whats-flutuante:active { transform: scale(0.96); }
 .whats-flutuante svg { width: 28px; height: 28px; }
 @media (min-width: 900px) {
   .whats-flutuante { right: 28px; bottom: 28px; }
