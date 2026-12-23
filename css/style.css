@@ -152,17 +152,18 @@ p { margin: 0; text-wrap: pretty; }
   transition: text-decoration-color 0.2s;
 }
 .menu a:hover { text-decoration-color: var(--dourado); }
-.menu-extra { display: none !important; }
+.menu .menu-extra { display: none; }
 @media (min-width: 900px) {
+  .topo .wrap { flex-wrap: nowrap; }
   .menu {
     order: 0;
     flex: none;
-    gap: 32px;
+    gap: clamp(16px, 2.5vw, 32px);
     height: auto;
     margin-left: auto;
     margin-right: 16px;
   }
-  .menu-extra { display: inline-flex !important; }
+  .menu .menu-extra { display: inline-flex; }
 }
 
 .botao-sacola {
@@ -305,6 +306,7 @@ p { margin: 0; text-wrap: pretty; }
 .colecao-texto h2 { font-size: clamp(2.1rem, 8vw, 4rem); }
 .colecao-texto p { margin-top: 12px; max-width: 32ch; font-size: 1.05rem; }
 .colecao-capa {
+  position: relative;
   margin: 0;
   aspect-ratio: 962 / 802;
   border-radius: var(--raio);
@@ -334,7 +336,11 @@ p { margin: 0; text-wrap: pretty; }
   gap: 32px 16px;
 }
 @media (min-width: 700px) { .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
-@media (min-width: 1100px) { .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Se a última linha ficaria com uma bolsa só (5, 9, 13...), usa 3 colunas */
+  .grade:has(> li:nth-child(4n + 1):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 .card {
   display: block;
@@ -348,12 +354,13 @@ p { margin: 0; text-wrap: pretty; }
   overflow: hidden;
   background: color-mix(in srgb, var(--dourado) 18%, var(--areia));
 }
-.card-foto::after {
+.card-foto::after,
+.colecao-capa::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--terracota) 8%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
   pointer-events: none;
 }
 .card-foto img {
@@ -479,14 +486,21 @@ dialog::backdrop {
 .detalhe-preco--consulta { color: var(--verde-mata); font-weight: 500; font-size: 1rem; }
 .detalhe-encomenda { font-size: 0.9375rem; }
 .detalhe-encomenda[hidden] { display: none; }
-.detalhe-descricao { margin-top: 20px; font-size: 1.05rem; white-space: pre-line; }
+.detalhe-descricao {
+  margin-top: 20px;
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre-line;
+}
 .detalhe-descricao[hidden] { display: none; }
 
 .miniaturas {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 .miniaturas:empty { display: none; }
 .miniatura {
@@ -507,13 +521,13 @@ dialog::backdrop {
 
 .detalhe-acao { margin-top: 24px; }
 .detalhe-nota { margin-top: 12px; font-size: 0.875rem; }
-.ficha { margin: 28px 0 0; font-size: 0.9375rem; }
+.ficha { margin: 24px 0 0; font-size: 0.9375rem; }
 .ficha[hidden] { display: none; }
 .ficha div {
   display: grid;
   grid-template-columns: 7.5rem 1fr;
   gap: 16px;
-  padding: 10px 0;
+  padding: 8px 0;
   border-top: var(--linha);
 }
 .ficha dt { font-weight: 600; }
@@ -557,7 +571,7 @@ dialog::backdrop {
   .galeria-seta { display: grid; }
   .galeria-posicao { display: none; }
   .detalhe-info {
-    padding: 56px 48px 40px;
+    padding: 48px 48px 28px;
     overflow-y: auto;
     align-self: start;
     max-height: calc(100svh - 64px);

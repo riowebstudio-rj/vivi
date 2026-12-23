@@ -100,7 +100,7 @@
       : '<p class="card-preco card-preco--consulta">Consulte o valor</p>';
     return '<li><a class="card" href="#' + esc(p.id) + '" data-id="' + esc(p.id) + '">' +
       '<div class="card-foto"><img src="' + capaPequena(capa) + '" srcset="' + capaPequena(capa) + " 480w, " + foto(capa) + ' 960w"' +
-      ' sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" width="960" height="1200" loading="lazy" decoding="async"' +
+      ' sizes="(min-width: 700px) 30vw, 46vw" width="960" height="1200" loading="lazy" decoding="async"' +
       ' alt="' + esc(textoAlt(p, 0)) + '"></div>' +
       '<h3 class="card-nome">' + esc(p.nome) + "</h3>" + preco +
       "</a></li>";
