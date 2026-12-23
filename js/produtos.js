@@ -1,6 +1,7 @@
 /*
   Dados das bolsas. Edite só este arquivo.
 
+  - colecao: "pura-cor" ou "mulheres". Vazio não aparece no site.
   - preco: número em reais (ex.: 189.9) ou null. null mostra "Consulte o valor"
     e o botão vira "Perguntar no WhatsApp". Com preço, o botão é "Colocar na sacola".
   - descricao: texto livre. Vazio não aparece no site.
@@ -18,6 +19,7 @@ const INSTAGRAM = "https://instagram.com/vianeviatelie_";
 const produtos = [
   {
     id: "concha",
+    colecao: "pura-cor",
     nome: "Bolsa Concha", // TODO: nome provisório
     preco: null, // TODO: preço
     descricao: "",
@@ -28,6 +30,7 @@ const produtos = [
   },
   {
     id: "franja-vermelha",
+    colecao: "pura-cor",
     nome: "Bolsa Franja Vermelha com argola",
     preco: null,
     descricao: "",
@@ -38,6 +41,7 @@ const produtos = [
   },
   {
     id: "franja-dourada",
+    colecao: "pura-cor",
     nome: "Bolsa Franja Dourada com alça de contas",
     preco: null,
     descricao: "",
@@ -48,6 +52,7 @@ const produtos = [
   },
   {
     id: "vertical-bege",
+    colecao: "mulheres",
     nome: "Bolsa Vertical Bege com borla",
     preco: null,
     descricao: "",
@@ -58,6 +63,7 @@ const produtos = [
   },
   {
     id: "vertical-mostarda",
+    colecao: "mulheres",
     nome: "Bolsa Vertical Mostarda com borla",
     preco: null,
     descricao: "",
@@ -68,6 +74,7 @@ const produtos = [
   },
   {
     id: "saco-preto",
+    colecao: "pura-cor",
     nome: "Bolsa Saco Preta com pedrarias",
     preco: null,
     descricao: "",
@@ -78,6 +85,7 @@ const produtos = [
   },
   {
     id: "saco-cinza",
+    colecao: "pura-cor",
     nome: "Bolsa Saco Cinza com alça longa",
     preco: null,
     descricao: "",
@@ -88,6 +96,7 @@ const produtos = [
   },
   {
     id: "saco-laranja",
+    colecao: "", // TODO: confirmar a coleção com a Vivi
     nome: "Bolsa Laranja franzida",
     preco: null,
     descricao: "",
@@ -98,6 +107,7 @@ const produtos = [
   },
   {
     id: "canelada-caramelo",
+    colecao: "mulheres",
     nome: "Bolsa Canelada Caramelo",
     preco: null,
     descricao: "",
@@ -108,6 +118,7 @@ const produtos = [
   },
   {
     id: "canelada-creme",
+    colecao: "mulheres",
     nome: "Bolsa Canelada Creme",
     preco: null,
     descricao: "",
@@ -118,6 +129,7 @@ const produtos = [
   },
   {
     id: "canelada-pink",
+    colecao: "mulheres",
     nome: "Bolsa Canelada Pink com borla",
     preco: null,
     descricao: "",
@@ -128,6 +140,7 @@ const produtos = [
   },
   {
     id: "canelada-amarela",
+    colecao: "mulheres",
     nome: "Bolsa Canelada Amarela",
     preco: null,
     descricao: "",
@@ -138,6 +151,7 @@ const produtos = [
   },
   {
     id: "tote-vermelha",
+    colecao: "", // TODO: confirmar a coleção com a Vivi
     nome: "Bolsa Tote Vermelha vazada",
     preco: null,
     descricao: "",
@@ -148,6 +162,7 @@ const produtos = [
   },
   {
     id: "azul-madeira",
+    colecao: "", // TODO: confirmar a coleção com a Vivi
     nome: "Bolsa Azul Marinho com alça de madeira",
     preco: null,
     descricao: "",
@@ -158,6 +173,7 @@ const produtos = [
   },
   {
     id: "amarela-madeira",
+    colecao: "mulheres",
     nome: "Bolsa Amarela com alça de madeira",
     preco: null,
     descricao: "",
@@ -168,6 +184,7 @@ const produtos = [
   },
   {
     id: "multicolor",
+    colecao: "pura-cor",
     nome: "Bolsa Hobo Multicolor",
     preco: null,
     descricao: "",
@@ -178,6 +195,7 @@ const produtos = [
   },
   {
     id: "verde-branca",
+    colecao: "pura-cor",
     nome: "Bolsa Verde e Branca com franjas",
     preco: null,
     descricao: "",
@@ -188,6 +206,7 @@ const produtos = [
   },
   {
     id: "azul-branca",
+    colecao: "pura-cor",
     nome: "Bolsa Azul e Branca",
     preco: null,
     descricao: "",

@@ -91,8 +91,7 @@
   ligarPainel("bolsa", detalhe);
 
   /* ---------- Grade ---------- */
-  var grade = document.querySelector("[data-grade]");
-  grade.innerHTML = produtos.map(function (p) {
+  function cardHTML(p) {
     var capa = p.fotos[0];
     var preco = temPreco(p)
       ? '<p class="card-preco">' + formatarPreco(p.preco) + "</p>"
@@ -104,13 +103,16 @@
       '<h3 class="card-nome">' + esc(p.nome) + "</h3>" + preco +
       (p.disponivel === false ? '<p class="etiqueta">Sob encomenda</p>' : "") +
       "</a></li>";
-  }).join("");
-
-  grade.addEventListener("click", function (e) {
-    var card = e.target.closest(".card");
-    if (!card) return;
-    e.preventDefault();
-    abrirPainel("bolsa", card.dataset.id, "#" + card.dataset.id);
+  }
+  // Uma grade por coleção: data-grade tem o mesmo valor do campo "colecao" em produtos.js
+  Array.prototype.forEach.call(document.querySelectorAll("[data-grade]"), function (grade) {
+    grade.innerHTML = produtos.filter(function (p) { return p.colecao === grade.dataset.grade; }).map(cardHTML).join("");
+    grade.addEventListener("click", function (e) {
+      var card = e.target.closest(".card");
+      if (!card) return;
+      e.preventDefault();
+      abrirPainel("bolsa", card.dataset.id, "#" + card.dataset.id);
+    });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-total]"), function (el) {

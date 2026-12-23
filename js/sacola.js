@@ -127,7 +127,7 @@
 
   painel.querySelector("[data-ver-bolsas]").addEventListener("click", function () {
     V.fecharPainel("sacola");
-    setTimeout(function () { document.getElementById("bolsas").scrollIntoView(); }, 50);
+    setTimeout(function () { document.getElementById("pura-cor").scrollIntoView(); }, 50);
   });
 
   botaoTopo.addEventListener("click", function () { V.abrirPainel("sacola", true); });

@@ -41,9 +41,10 @@
         </picture>
       </a>
       <nav class="menu" aria-label="Seções">
-        <a href="#bolsas">Bolsas</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#como-comprar">Como comprar</a>
+        <a href="#pura-cor">Pura Cor</a>
+        <a href="#mulheres">Mulheres da Minha Vida</a>
+        <a class="menu-extra" href="#sobre">Sobre</a>
+        <a class="menu-extra" href="#como-comprar">Como comprar</a>
       </nav>
       <button class="botao-sacola" type="button" data-abrir-sacola aria-label="Abrir sacola, 0 itens">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -61,7 +62,7 @@
         <div class="abertura-texto">
           <h1 id="titulo-abertura">Bolsas de crochê feitas à mão, peça por peça.</h1>
           <p class="abertura-linha">São <span data-total>18</span> modelos feitos pela Vivi. Escolha os seus e combine o pedido direto com ela pelo WhatsApp.</p>
-          <a class="botao" href="#bolsas">Ver as bolsas</a>
+          <a class="botao" href="#pura-cor">Ver as bolsas</a>
         </div>
         <figure class="abertura-foto">
           <img src="assets/produtos/multicolor-1.webp"
@@ -73,16 +74,44 @@
       </div>
     </section>
 
-    <section class="bolsas" id="bolsas" aria-labelledby="titulo-bolsas">
+    <section class="colecao" id="pura-cor" aria-labelledby="titulo-pura-cor">
       <div class="wrap">
-        <div class="secao-topo">
-          <h2 id="titulo-bolsas">As bolsas</h2>
-          <p>Toque numa bolsa para ver as fotos. Valores e pedidos direto com a Vivi pelo WhatsApp, sem cadastro.</p>
+        <div class="colecao-topo">
+          <div class="colecao-texto">
+            <h2 id="titulo-pura-cor">Pura Cor</h2>
+            <p>Todas as cores, todas as possibilidades.</p>
+          </div>
+          <figure class="colecao-capa">
+            <img src="assets/capa-pura-cor.webp"
+                 srcset="assets/capa-pura-cor-640.webp 640w, assets/capa-pura-cor.webp 962w"
+                 sizes="(min-width: 1240px) 700px, (min-width: 900px) 55vw, 92vw"
+                 width="962" height="802" loading="lazy" decoding="async"
+                 alt="Bolsas da coleção Pura Cor sobre blocos verdes, laranja, azuis e lilás">
+          </figure>
         </div>
-        <ul class="grade" data-grade role="list"></ul>
+        <ul class="grade" data-grade="pura-cor" role="list"></ul>
         <noscript>
           <p class="sem-js">Para ver as bolsas, ative o JavaScript ou visite o <a href="https://instagram.com/vianeviatelie_">Instagram do ateliê</a>.</p>
         </noscript>
+      </div>
+    </section>
+
+    <section class="colecao" id="mulheres" aria-labelledby="titulo-mulheres">
+      <div class="wrap">
+        <div class="colecao-topo">
+          <div class="colecao-texto">
+            <h2 id="titulo-mulheres">Mulheres da Minha Vida</h2>
+            <p>Cada bolsa leva o nome de uma mulher que marcou minha história.</p>
+          </div>
+          <figure class="colecao-capa">
+            <img src="assets/capa-mulheres.webp"
+                 srcset="assets/capa-mulheres-640.webp 640w, assets/capa-mulheres.webp 962w"
+                 sizes="(min-width: 1240px) 700px, (min-width: 900px) 55vw, 92vw"
+                 width="962" height="802" loading="lazy" decoding="async"
+                 alt="Bolsas da coleção Mulheres da Minha Vida sobre degraus de pedra, com tecido claro e orquídeas brancas">
+          </figure>
+        </div>
+        <ul class="grade" data-grade="mulheres" role="list"></ul>
       </div>
     </section>
 

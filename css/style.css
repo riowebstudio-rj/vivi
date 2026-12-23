@@ -15,7 +15,9 @@
   --raio-pequeno: 6px;
   --margem: clamp(20px, 5vw, 64px);
   --largura: 1240px;
-  --topo: 64px;
+  --barra: 64px;          /* linha do logo e da sacola */
+  --menu: 44px;           /* linha das coleções, só no celular */
+  --topo: calc(var(--barra) + var(--menu));
   --linha: 1px solid color-mix(in srgb, var(--dourado) 45%, transparent);
   --sombra: 0 1px 2px color-mix(in srgb, var(--terracota) 8%, transparent),
             0 12px 32px -12px color-mix(in srgb, var(--terracota) 22%, transparent);
@@ -27,7 +29,7 @@
   --whats-espaco: calc(var(--whats-tamanho) + var(--whats-margem) * 2 + env(safe-area-inset-bottom));
 }
 @media (min-width: 900px) {
-  :root { --whats-margem: 28px; }
+  :root { --whats-margem: 28px; --menu: 0px; }
 }
 
 *,
@@ -120,34 +122,47 @@ p { margin: 0; text-wrap: pretty; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  column-gap: 16px;
   height: var(--topo);
 }
 
 .marca { display: block; flex: none; padding: 6px 0; }
 .marca img { width: auto; height: 40px; }
 
-.menu { display: none; }
+/* No celular o menu é uma segunda linha, só com as duas coleções */
+.menu {
+  order: 3;
+  flex: 0 0 100%;
+  display: flex;
+  gap: 24px;
+  height: var(--menu);
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+.menu a:hover { text-decoration-color: var(--dourado); }
+.menu-extra { display: none !important; }
 @media (min-width: 900px) {
   .menu {
-    display: flex;
+    order: 0;
+    flex: none;
     gap: 32px;
+    height: auto;
     margin-left: auto;
     margin-right: 16px;
   }
-  .menu a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-    text-decoration-color: transparent;
-    transition: text-decoration-color 0.2s;
-  }
-  .menu a:hover { text-decoration-color: var(--dourado); }
+  .menu-extra { display: inline-flex !important; }
 }
 
 .botao-sacola {
@@ -278,8 +293,38 @@ p { margin: 0; text-wrap: pretty; }
 .secao-topo h2 { font-size: clamp(1.9rem, 6vw, 3rem); }
 .secao-topo p { max-width: 40ch; }
 
+/* ---------- Coleções ---------- */
+.colecao { padding-bottom: 88px; }
+.colecao-topo {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 40px;
+  padding-top: 32px;
+  border-top: var(--linha);
+}
+.colecao-texto h2 { font-size: clamp(2.1rem, 8vw, 4rem); }
+.colecao-texto p { margin-top: 12px; max-width: 32ch; font-size: 1.05rem; }
+.colecao-capa {
+  margin: 0;
+  aspect-ratio: 962 / 802;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--dourado) 18%, var(--areia));
+}
+.colecao-capa img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .colecao { padding-bottom: 104px; }
+  .colecao-topo {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: clamp(40px, 6vw, 96px);
+    margin-bottom: 56px;
+    padding-top: 56px;
+  }
+  .colecao-texto p { font-size: 1.125rem; margin-top: 16px; }
+}
+
 /* ---------- Grade de bolsas ---------- */
-.bolsas { padding-bottom: 88px; }
 .grade {
   list-style: none;
   margin: 0;
