@@ -383,17 +383,6 @@ p { margin: 0; text-wrap: pretty; }
   font-variant-numeric: tabular-nums;
 }
 .card-preco--consulta { color: var(--verde-mata); }
-.etiqueta {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 3px 10px;
-  border: 1px solid var(--verde-mata);
-  border-radius: 999px;
-  color: var(--verde-mata);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.etiqueta[hidden] { display: none; }
 .sem-js { padding: 24px 0; }
 
 /* ---------- Detalhe (modal) ---------- */
@@ -488,7 +477,9 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
 }
 .detalhe-preco--consulta { color: var(--verde-mata); font-weight: 500; font-size: 1rem; }
-.detalhe-descricao { margin-top: 16px; white-space: pre-line; }
+.detalhe-encomenda { font-size: 0.9375rem; }
+.detalhe-encomenda[hidden] { display: none; }
+.detalhe-descricao { margin-top: 20px; font-size: 1.05rem; white-space: pre-line; }
 .detalhe-descricao[hidden] { display: none; }
 
 .miniaturas {
@@ -516,6 +507,17 @@ dialog::backdrop {
 
 .detalhe-acao { margin-top: 24px; }
 .detalhe-nota { margin-top: 12px; font-size: 0.875rem; }
+.ficha { margin: 28px 0 0; font-size: 0.9375rem; }
+.ficha[hidden] { display: none; }
+.ficha div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: var(--linha);
+}
+.ficha dt { font-weight: 600; }
+.ficha dd { margin: 0; }
 
 .fechar {
   position: fixed;

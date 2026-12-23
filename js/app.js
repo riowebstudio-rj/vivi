@@ -7,8 +7,10 @@
 
   function formatarPreco(valor) { return moeda.format(valor); }
   function temPreco(p) { return typeof p.preco === "number" && p.preco > 0; }
+  // Só as bolsas ativas existem para o site: grade, link direto, sacola e contagem
+  var ativos = produtos.filter(function (p) { return p.ativo !== false; });
   function acharProduto(id) {
-    for (var i = 0; i < produtos.length; i++) if (produtos[i].id === id) return produtos[i];
+    for (var i = 0; i < ativos.length; i++) if (ativos[i].id === id) return ativos[i];
     return null;
   }
   function esc(texto) {
@@ -101,12 +103,11 @@
       ' sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" width="960" height="1200" loading="lazy" decoding="async"' +
       ' alt="' + esc(textoAlt(p, 0)) + '"></div>' +
       '<h3 class="card-nome">' + esc(p.nome) + "</h3>" + preco +
-      (p.disponivel === false ? '<p class="etiqueta">Sob encomenda</p>' : "") +
       "</a></li>";
   }
   // Uma grade por coleção: data-grade tem o mesmo valor do campo "colecao" em produtos.js
   Array.prototype.forEach.call(document.querySelectorAll("[data-grade]"), function (grade) {
-    grade.innerHTML = produtos.filter(function (p) { return p.colecao === grade.dataset.grade; }).map(cardHTML).join("");
+    grade.innerHTML = ativos.filter(function (p) { return p.colecao === grade.dataset.grade; }).map(cardHTML).join("");
     grade.addEventListener("click", function (e) {
       var card = e.target.closest(".card");
       if (!card) return;
@@ -116,7 +117,7 @@
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-total]"), function (el) {
-    el.textContent = produtos.length;
+    el.textContent = ativos.length;
   });
 
   /* ---------- Detalhe ---------- */
@@ -136,11 +137,18 @@
     var preco = detalhe.querySelector("[data-detalhe-preco]");
     preco.textContent = temPreco(p) ? formatarPreco(p.preco) : "Consulte o valor";
     preco.classList.toggle("detalhe-preco--consulta", !temPreco(p));
-    detalhe.querySelector("[data-detalhe-encomenda]").hidden = p.disponivel !== false;
+    detalhe.querySelector("[data-detalhe-encomenda]").hidden = !p.sobEncomenda;
 
     var desc = detalhe.querySelector("[data-detalhe-descricao]");
     desc.textContent = (p.descricao || "").trim();
     desc.hidden = !desc.textContent;
+
+    var detalhes = p.detalhes || {};
+    var ficha = detalhe.querySelector("[data-detalhe-ficha]");
+    ficha.innerHTML = Object.keys(detalhes).map(function (rotulo) {
+      return "<div><dt>" + esc(rotulo) + "</dt><dd>" + esc(detalhes[rotulo]) + "</dd></div>";
+    }).join("");
+    ficha.hidden = !ficha.innerHTML;
 
     trilho.innerHTML = p.fotos.map(function (f, i) {
       return '<img src="' + foto(f) + '" width="960" height="1200"' + (i ? ' loading="lazy"' : "") +
@@ -228,7 +236,7 @@
   window.addEventListener("scroll", marcarTopo, { passive: true });
   marcarTopo();
 
-  /* ---------- Link direto para uma bolsa (ex.: .../#concha) ---------- */
+  /* ---------- Link direto para uma bolsa (ex.: .../#azura) ---------- */
   var inicial = decodeURIComponent(location.hash.slice(1));
   if (inicial && acharProduto(inicial)) {
     history.replaceState(null, "", location.pathname + location.search);

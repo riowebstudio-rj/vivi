@@ -16,9 +16,11 @@
   function ler() {
     try {
       var dados = JSON.parse(localStorage.getItem(CHAVE) || "[]");
-      if (!Array.isArray(dados)) return [];
-      // ignora bolsas que saíram do catálogo
-      return dados.filter(function (i) { return i && V.acharProduto(i.id) && i.qtd > 0; });
+      if (!Array.isArray(dados)) dados = [null];
+      // tira bolsas que saíram do catálogo ou mudaram de id e guarda a lista já limpa
+      var validos = dados.filter(function (i) { return i && V.acharProduto(i.id) && i.qtd > 0; });
+      if (validos.length !== dados.length) gravar(validos);
+      return validos;
     } catch (e) { return []; }
   }
   function gravar(itens) {
@@ -45,6 +47,7 @@
       linhas.push("• " + i.qtd + "x " + p.nome + " — " + valor);
     });
     if (total() > 0) linhas.push("Total: " + V.formatarPreco(total()) + (algumSemPreco() ? " (sem as bolsas a consultar)" : ""));
+    if (itens.some(function (i) { return V.acharProduto(i.id).sobEncomenda; })) linhas.push("As bolsas são feitas sob encomenda.");
     linhas.push("Meu nome:");
     linhas.push("Meu bairro/CEP:");
     return linhas.join("\n");
