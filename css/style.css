@@ -124,26 +124,8 @@ p { margin: 0; text-wrap: pretty; }
   height: var(--topo);
 }
 
-.marca {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-decoration: none;
-  line-height: 1;
-  padding: 6px 0;
-}
-.marca-nome {
-  font-family: var(--fonte-titulo);
-  font-size: 1.3rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-.marca-lema {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  margin-top: 4px;
-}
+.marca { display: block; flex: none; padding: 6px 0; }
+.marca img { width: auto; height: 40px; }
 
 .menu { display: none; }
 @media (min-width: 900px) {
@@ -753,8 +735,7 @@ dialog::backdrop {
   display: grid;
   gap: 28px;
 }
-.rodape-nome { font-family: var(--fonte-titulo); font-size: 2rem; line-height: 1.1; }
-.rodape-lema { font-size: 0.75rem; letter-spacing: 0.04em; margin-top: 8px; }
+.rodape-marca img { width: 200px; }
 .rodape-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .rodape a {
   display: inline-flex;
