@@ -169,7 +169,7 @@ const produtos = [
     nome: "Rubi",
     colecao: "pura-cor",
     ativo: true,
-    preco: null, // TODO: preço
+    preco: 87,
     descricao: "", // TODO: texto da Vivi
     detalhes: {}, // TODO: cor, material e fechamento
     visual: "bolsa tote em crochê vermelho com ponto vazado e borla",
