@@ -551,7 +551,8 @@ dialog::backdrop {
 .miniatura[aria-current="true"] { opacity: 1; border-color: var(--terracota); }
 
 .detalhe-acao { margin-top: 24px; }
-.detalhe-nota { margin-top: 12px; font-size: 0.875rem; }
+.detalhe-duvida { margin-top: 4px; font-size: 0.9375rem; font-weight: 500; }
+.detalhe-nota { margin-top: 4px; font-size: 0.875rem; }
 .ficha { margin: 24px 0 0; font-size: 0.9375rem; }
 .ficha[hidden] { display: none; }
 .ficha div {

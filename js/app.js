@@ -79,7 +79,18 @@
     }
     atualizarTrava();
   }
-  window.addEventListener("popstate", function (e) { aplicar(e.state || {}); });
+  // Bolsa indicada no endereço (ex.: .../#iris), ou null
+  function bolsaDoEndereco() {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (e) { return null; }
+    return acharProduto(id) ? id : null;
+  }
+  window.addEventListener("popstate", function (e) {
+    var id = e.state ? null : bolsaDoEndereco();
+    // trocaram o #id no endereço com o site já aberto
+    if (id) history.replaceState({ bolsa: id }, "", "#" + id);
+    aplicar(id ? { bolsa: id } : e.state || {});
+  });
 
   function ligarPainel(chave, dialogo) {
     paineis[chave] = dialogo;
@@ -161,6 +172,8 @@
     }).join("");
 
     desenharAcao(p);
+    detalhe.querySelector("[data-detalhe-duvida]").href =
+      linkWhatsApp("Oi, Vivi! Vi a bolsa " + p.nome + " no site e queria saber mais.");
 
     if (!detalhe.open) detalhe.showModal();
     detalhe.scrollTop = 0;
@@ -237,8 +250,11 @@
   marcarTopo();
 
   /* ---------- Link direto para uma bolsa (ex.: .../#azura) ---------- */
-  var inicial = decodeURIComponent(location.hash.slice(1));
-  if (inicial && acharProduto(inicial)) {
+  var inicial = bolsaDoEndereco();
+  if (inicial && estado().bolsa === inicial) {
+    aplicar(estado()); // recarregou com a bolsa aberta: o histórico já está certo
+  } else if (inicial) {
+    // põe a página inicial antes da bolsa no histórico, para o "voltar" fechar o detalhe
     history.replaceState(null, "", location.pathname + location.search);
     abrirPainel("bolsa", inicial, "#" + inicial);
   } else if (history.state && (history.state.bolsa || history.state.sacola)) {
