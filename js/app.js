@@ -41,6 +41,7 @@
   var detalhe = document.querySelector("[data-detalhe]");
   var paineis = { bolsa: detalhe, sacola: null };
   var atual = null;
+  var veioDeLink = false; // o detalhe aberto veio de um link com #id, não de um clique no site
 
   function estado() { return history.state || {}; }
   function atualizarTrava() {
@@ -57,6 +58,12 @@
   }
   // Fecha pelo histórico quando o painel foi aberto por ele; senão, fecha direto.
   function fecharPainel(chave) {
+    if (chave === "bolsa" && estado().direto) {
+      // chegou pelo link da bolsa: tira o #id e continua no site
+      history.replaceState(null, "", location.pathname + location.search);
+      aplicar({});
+      return;
+    }
     if (estado()[chave]) { history.back(); return; }
     var d = paineis[chave];
     if (d && d.open) d.close();
@@ -64,6 +71,8 @@
   }
   function aplicar(s) {
     var sacola = paineis.sacola;
+    var mostrarGrade = detalhe.open && veioDeLink && !s.bolsa && !s.sacola;
+    veioDeLink = Boolean(s.direto);
     if (sacola && sacola.open && !s.sacola) sacola.close();
     if (s.bolsa) {
       if (!detalhe.open || atual !== s.bolsa) {
@@ -78,6 +87,12 @@
       if (window.Sacola) window.Sacola.desenhar();
     }
     atualizarTrava();
+    if (mostrarGrade) irParaGrade(atual);
+  }
+  // Leva à grade da coleção da bolsa
+  function irParaGrade(id) {
+    var grade = document.querySelector('[data-grade="' + acharProduto(id).colecao + '"]');
+    if (grade) grade.scrollIntoView({ behavior: "instant", block: "start" });
   }
   // Bolsa indicada no endereço (ex.: .../#iris), ou null
   function bolsaDoEndereco() {
@@ -257,8 +272,12 @@
     aplicar(estado()); // recarregou com a bolsa aberta: o histórico já está certo
   } else if (inicial) {
     // põe a página inicial antes da bolsa no histórico, para o "voltar" fechar o detalhe
+    // (rolagem manual nela, para o navegador não desfazer a ida até a grade)
     history.replaceState(null, "", location.pathname + location.search);
-    abrirPainel("bolsa", inicial, "#" + inicial);
+    history.scrollRestoration = "manual";
+    history.pushState({ bolsa: inicial, direto: true }, "", "#" + inicial);
+    history.scrollRestoration = "auto";
+    aplicar(estado());
   } else if (history.state && (history.state.bolsa || history.state.sacola)) {
     history.replaceState(null, "", location.pathname + location.search); // recarregou com painel aberto
   }
