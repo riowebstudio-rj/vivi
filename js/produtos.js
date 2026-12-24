@@ -165,8 +165,21 @@ const produtos = [
     linkPagamento: ""
   },
   {
-    id: "christiani",
-    nome: "Christiani",
+    id: "rubi",
+    nome: "Rubi",
+    colecao: "pura-cor",
+    ativo: true,
+    preco: null, // TODO: preço
+    descricao: "", // TODO: texto da Vivi
+    detalhes: {}, // TODO: cor, material e fechamento
+    visual: "bolsa tote em crochê vermelho com ponto vazado e borla",
+    fotos: ["rubi-1.webp", "rubi-2.webp"],
+    sobEncomenda: true,
+    linkPagamento: ""
+  },
+  {
+    id: "christiani-amarela",
+    nome: "Christiani Amarela",
     colecao: "mulheres",
     preco: 142.25,
     descricao: "Na Christiani, a alça de madeira emoldura os pontos em amarelo-ovo. O pingente lateral acompanha o movimento da bolsa.",
@@ -177,7 +190,20 @@ const produtos = [
       "Alça": "Madeira"
     },
     visual: "bolsa em crochê amarelo com alça de madeira e borla",
-    fotos: ["christiani-1.webp", "christiani-2.webp"],
+    fotos: ["christiani-amarela-1.webp", "christiani-amarela-2.webp"],
+    sobEncomenda: true,
+    linkPagamento: ""
+  },
+  {
+    id: "christiani-azul",
+    nome: "Christiani Azul",
+    colecao: "mulheres",
+    ativo: true,
+    preco: null, // TODO: preço
+    descricao: "", // TODO: texto da Vivi
+    detalhes: {}, // TODO: cor, material e fechamento
+    visual: "bolsa em crochê azul-marinho com alças redondas de madeira e borla",
+    fotos: ["christiani-azul-1.webp", "christiani-azul-2.webp"],
     sobEncomenda: true,
     linkPagamento: ""
   },
@@ -288,30 +314,6 @@ const produtos = [
     descricao: "",
     visual: "bolsa franzida em crochê laranja",
     fotos: ["saco-laranja-1.webp"],
-    sobEncomenda: true,
-    linkPagamento: ""
-  },
-  {
-    id: "tote-vermelha",
-    ativo: false, // TODO: não está nos catálogos, confirmar com a Vivi
-    colecao: "", // TODO: confirmar a coleção com a Vivi
-    nome: "Bolsa Tote Vermelha vazada",
-    preco: null,
-    descricao: "",
-    visual: "bolsa tote em crochê vermelho com ponto vazado e borla",
-    fotos: ["tote-vermelha-1.webp", "tote-vermelha-2.webp"],
-    sobEncomenda: true,
-    linkPagamento: ""
-  },
-  {
-    id: "azul-madeira",
-    ativo: false, // TODO: não está nos catálogos, confirmar com a Vivi
-    colecao: "", // TODO: confirmar a coleção com a Vivi
-    nome: "Bolsa Azul Marinho com alça de madeira",
-    preco: null,
-    descricao: "",
-    visual: "bolsa em crochê azul-marinho com alças redondas de madeira e borla",
-    fotos: ["azul-madeira-1.webp", "azul-madeira-2.webp"],
     sobEncomenda: true,
     linkPagamento: ""
   }
