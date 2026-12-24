@@ -163,7 +163,7 @@ p { margin: 0; text-wrap: pretty; }
     margin-left: auto;
     margin-right: 16px;
   }
-  .menu .menu-extra { display: inline-flex; }
+  .menu .menu-extra:not([hidden]) { display: inline-flex; }
 }
 
 .botao-sacola {
@@ -816,6 +816,21 @@ dialog::backdrop {
   .passos { grid-template-columns: repeat(3, 1fr); gap: 40px; }
   .passos li { grid-template-columns: 1fr; row-gap: 0; }
   .passo-numero { grid-row: auto; font-size: 3.5rem; margin-bottom: 16px; }
+}
+
+/* ---------- Cuidados com a peça ---------- */
+.cuidados { padding-bottom: 104px; }
+.cuidados-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.cuidados-lista h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.cuidados-lista p { max-width: 36ch; }
+@media (min-width: 800px) {
+  .cuidados-lista { grid-template-columns: repeat(3, 1fr); gap: 40px; }
 }
 
 /* ---------- Rodapé ---------- */

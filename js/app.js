@@ -244,6 +244,8 @@
   });
 
   /* ---------- Topo ---------- */
+  // "Cuidados" só entra no menu quando a seção estiver visível
+  document.querySelector("[data-menu-cuidados]").hidden = document.getElementById("cuidados").hidden;
   var topo = document.querySelector(".topo");
   function marcarTopo() { topo.classList.toggle("rolou", window.scrollY > 8); }
   window.addEventListener("scroll", marcarTopo, { passive: true });
