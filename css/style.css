@@ -305,6 +305,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 .colecao-texto h2 { font-size: clamp(2.1rem, 8vw, 4rem); }
 .colecao-texto p { margin-top: 12px; max-width: 32ch; font-size: 1.05rem; }
+.colecao-texto .colecao-marca { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 500; }
 .colecao-capa {
   position: relative;
   margin: 0;
@@ -324,6 +325,36 @@ p { margin: 0; text-wrap: pretty; }
     padding-top: 56px;
   }
   .colecao-texto p { font-size: 1.125rem; margin-top: 16px; }
+}
+
+/* Subtítulo e texto da coleção, que abre no lugar */
+.colecao-historia { margin-bottom: 40px; }
+.colecao-subtitulo {
+  max-width: 26ch;
+  margin-bottom: 20px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.4rem, 5.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.historia summary { list-style: none; }
+.historia summary::-webkit-details-marker { display: none; }
+.historia summary:focus-visible { border-radius: 999px; }
+.historia summary svg { transition: transform 0.2s var(--ease); }
+.historia[open] summary svg { transform: rotate(180deg); }
+.historia-texto { max-width: 62ch; padding-top: 28px; }
+.historia-texto p + p { margin-top: 16px; }
+.historia-texto .historia-final {
+  margin-top: 28px;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.4rem, 5.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  .colecao-historia { margin-bottom: 56px; }
 }
 
 /* ---------- Grade de bolsas ---------- */
